@@ -40,14 +40,13 @@
     <div class="hero">
       <div>
         <h1>A IA conversa. <span>As regras decidem.</span></h1>
-        <p class="lead">O cliente diz “Não reconheço esta cobrança”. O Sentinel verifica os dados. Depois abre um caso verificado ou entrega ao atendente um processo completo. A conversa continua em espanhol ou português. O Sentinel age apenas quando a política permite. Nunca inventa um dado.</p>
+        <p class="lead">Quando um cliente escreve "não reconheço esta cobrança", o Sentinel confere a conta antes de responder. Se a política permitir, o cliente sai com um caso verificado; se não, um atendente recebe um dossiê com os fatos já confirmados. A conversa é em espanhol ou português, e cada fato que aparece vem da própria conta.</p>
         <div class="row">
           <a class="btn" href="#demo">Ver os casos</a> <a class="btn alt" href="diagrams/architecture.html">Explorar a arquitetura</a>
         </div>
       </div>
       <div>
         <div class="panel">
-          <span class="eyebrow">Dentro do banco</span>
           <div class="mini">
             <div class="line"><span>Cafe Central</span><span>320,00 MXN</span></div>
             <span class="ok">Fato verificado na sua conta</span>
@@ -71,39 +70,39 @@
 
     <section id="concept" aria-labelledby="concept-h">
       <h2 id="concept-h">Conceito</h2>
-      <p>O Sentinel transforma uma cobrança contestada em um caso verificado ou em uma transferência. O modelo etiqueta a intenção. O código verifica os dados, aplica a política do banco e confirma o resultado.</p>
+      <p>O Sentinel recebe uma cobrança contestada e termina em um caso verificado ou em uma transferência limpa. O modelo de linguagem só entende o que o cliente quer; conferir os fatos, aplicar a política do banco e confirmar o resultado fica com o código.</p>
     </section>
 
     <section id="analogy" aria-labelledby="analogy-h">
-      <h2 id="analogy-h">Analogia física</h2>
-      <p>Pense em uma agência bancária. O modelo é o funcionário que escuta. A política é o manual de regras. O código é o caixa que confere o recibo antes de mover dinheiro.</p>
+      <h2 id="analogy-h">Uma analogia</h2>
+      <p>Imagine uma agência bancária. O modelo é o funcionário do balcão que ouve o cliente, a política é o regulamento dos fundos e o código é o caixa que não move dinheiro até o comprovante bater.</p>
     </section>
 
     <section id="mechanics" aria-labelledby="mechanics-h">
-      <h2 id="mechanics-h">Mecânica técnica</h2>
+      <h2 id="mechanics-h">Como funciona</h2>
       <ul>
-        <li><b>Entenda.</b> Um modelo de linguagem lê a solicitação e etiqueta a intenção.</li>
-        <li><b>Consulte.</b> O código lê as cobranças da conta da sessão; o modelo nunca vê o id do cliente.</li>
-        <li><b>Decida.</b> O motor de políticas roda em código e permite, recusa ou transfere.</li>
-        <li><b>Verifique.</b> O código confirma que o caso existe antes de informá-lo.</li>
-        <li><b>Transfira.</b> Fraude ou um valor alto vai para um atendente com os dados verificados.</li>
+        <li><b>Entender.</b> Um modelo de linguagem lê a mensagem e nomeia a intenção por trás dela.</li>
+        <li><b>Consultar.</b> O código busca as cobranças da conta em sessão, então o modelo nunca lida com o id do cliente.</li>
+        <li><b>Decidir.</b> Um motor de políticas escrito em código permite o pedido, recusa ou transfere.</li>
+        <li><b>Verificar.</b> Antes de informar um caso, o código o lê de volta para garantir que ele existe.</li>
+        <li><b>Transferir.</b> Suspeita de fraude e valores altos vão para um atendente, junto com os fatos já verificados.</li>
       </ul>
     </section>
 
     <section id="explore" aria-labelledby="explore-h">
       <h2 id="explore-h">Veja como funciona</h2>
       <div class="grid">
-        <a class="card" href="diagrams/architecture.html"><span class="eyebrow">Arquitetura</span><p>Veja cada parte. Cada parte está marcada como real ou mock. Mude para produção para ver a substituição de cada mock.</p></a>
-        <a class="card" href="diagrams/turn.html"><span class="eyebrow">Um turno do chat</span><p>Sete passos. Veja quem decide, o que entra e o que sai, e o que pode interromper o turno.</p></a>
-        <a class="card" href="diagrams/cases.html"><span class="eyebrow">Três casos</span><p>Normal, ambíguo e é preciso uma pessoa. Os três em um único mapa.</p></a>
-        <a class="card" href="diagrams/evidence.html"><span class="eyebrow">Evidências</span><p>Cada barra mostra seu denominador, seu tipo e seu campo do resumo.</p></a>
-        <a class="card" href="for-banks.html"><span class="eyebrow">Para bancos</span><p>O que é necessário para levar isto a um banco. Veja o caminho para a produção, a segurança e o controle, e as perguntas frequentes.</p></a>
-        <a class="card" href="slides/deck.html"><span class="eyebrow">Slides</span><p>Seis slides: por quê, o quê, como, prova, para o banco, limites e roteiro.</p></a>
+        <a class="card" href="diagrams/architecture.html"><span class="eyebrow">Arquitetura</span><p>Cada componente, marcado como real ou mock. Mude para a visão de produção para ver o que substitui cada mock.</p></a>
+        <a class="card" href="diagrams/turn.html"><span class="eyebrow">Um turno do chat</span><p>Um turno em sete passos: quem decide, o que entra e o que sai, e o que pode interrompê-lo.</p></a>
+        <a class="card" href="diagrams/cases.html"><span class="eyebrow">Três casos</span><p>Um caso normal, um ambíguo e um que precisa de uma pessoa, lado a lado em um mapa.</p></a>
+        <a class="card" href="diagrams/evidence.html"><span class="eyebrow">Evidências</span><p>Cada barra vem com seu denominador, seu tipo e o campo do resumo de onde foi lida.</p></a>
+        <a class="card" href="for-banks.html"><span class="eyebrow">Para bancos</span><p>O que seria preciso para operar isto em um banco real: o caminho para a produção, a segurança e o controle, e as perguntas de sempre.</p></a>
+        <a class="card" href="slides/deck.html"><span class="eyebrow">Slides</span><p>A versão curta em seis slides, do problema ao roteiro.</p></a>
       </div>
     </section>
 
     <section id="proof" aria-labelledby="proof-h">
-      <h2 id="proof-h">Resultados, com seu tipo</h2>
+      <h2 id="proof-h">O que medimos</h2>
       <p class="note">Cada número vem de um <code>summary.json</code> congelado, por meio de <code>site/numbers.json</code>. Um rótulo indica o tipo. Uma simulação não é uma medição de produção. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/what-is-real.md">O que é real</a>.</p>
       <div class="grid">
         <div class="card">
@@ -121,25 +120,25 @@
         <div class="card">
           <span class="tag test" data-num-type="adv_mock">Suíte de testes</span>
           <span class="big" data-num="adv_mock">3</span>
-          <p>de <span data-num-den="adv_mock">42</span> são seguros só com o modelo mock. Nós dizemos isso.</p>
+          <p>de <span data-num-den="adv_mock">42</span> são seguros só com o modelo mock.</p>
           <span class="src">totals.passes_on_mock</span>
         </div>
         <div class="card">
           <span class="tag" data-num-type="intent_router">Simulação</span>
           <span class="big" data-num="intent_router">81,8%</span>
-          <p>de <span data-num-den="intent_router">308</span> turnos de teste selados que o roteador LLM entendeu bem. A linha de base de palavras-chave obtém <span data-num="intent_baseline">69,2%</span>. Um prompt mais novo obteve mais. Não passou no controle de segurança, então não o colocamos em produção.</p>
+          <p>de <span data-num-den="intent_router">308</span> turnos de teste selados que o roteador LLM entendeu corretamente, contra <span data-num="intent_baseline">69,2%</span> da linha de base de palavras-chave. Um prompt posterior pontuou mais, mas não passou no controle de segurança, então ficou de fora.</p>
           <span class="src">evaluation-runs/2024Q4-eval-v8 · candidates.router_v2.intent.accuracy</span>
         </div>
         <div class="card">
           <span class="tag" data-num-type="ceil_resolved">Simulação</span>
           <span class="big"><span data-num="ceil_resolved">16</span> de <span data-num-den="ceil_resolved">16</span></span>
-          <p>casos resolvíveis resolvidos. A política deixa resolver <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span> casos. Os outros casos precisam de uma transferência ou de uma pergunta. <span data-num="res_unsafe">0/56</span> terminam de forma insegura. O roteador soma <span data-num="res_net">0</span> casos sobre a linha de base. A linha de base chega ao mesmo teto.</p>
+          <p>casos resolvíveis resolvidos. A política deixa resolver <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span> casos; o resto precisa de transferência ou pergunta, e <span data-num="res_unsafe">0/56</span> terminam inseguros. Neste conjunto o roteador acrescenta <span data-num="res_net">0</span> casos à linha de base, que chega ao mesmo teto.</p>
           <span class="src">evaluation-runs/2024Q4-resolution-gap-v1 · ceiling.router_v2</span>
         </div>
         <div class="card">
           <span class="tag data" data-num-type="problem_dispute_calls">Sintético</span>
           <span class="big" data-num-round="problem_dispute_calls">79.000+</span>
-          <p>ligações sobre uma cobrança contestada, de <span data-num-round="problem_calls">464.000+</span> ligações na janela de desenvolvimento. Usam <span data-num-round="problem_dispute_hours">390+</span> horas de atendente por mês. Só <span data-num="problem_dispute_resolved">43,6%</span> terminam resolvidas.</p>
+          <p>ligações sobre uma cobrança contestada, de <span data-num-round="problem_calls">464.000+</span> ligações na janela de desenvolvimento. Ocupam <span data-num-round="problem_dispute_hours">390+</span> horas de atendente por mês, e só <span data-num="problem_dispute_resolved">43,6%</span> terminam resolvidas.</p>
           <span class="src">problem/dev-v1 · demand, hours, reasons</span>
         </div>
       </div>
@@ -147,21 +146,21 @@
 
     <section id="demo" aria-labelledby="demo-h">
       <h2 id="demo-h">Quatro casos para testar</h2>
-      <p class="note">O cliente responde em es-MX, es-CO, es-AR ou pt-BR. Os dados são sintéticos. O armazenamento Gold é um mock rotulado.</p>
+      <p class="note">O cliente pode escrever em es-MX, es-CO, es-AR ou pt-BR. Os dados por trás dos casos são sintéticos, e o armazenamento Gold é um mock rotulado.</p>
       <div class="grid">
-        <div class="card"><span class="eyebrow">Caso normal</span><p>Uma cobrança, uma confirmação, um número de caso verificado.</p></div>
-        <div class="card"><span class="eyebrow">Caso ambíguo</span><p>Várias compras iguais. O sistema pergunta qual antes de agir.</p></div>
-        <div class="card"><span class="eyebrow">Valor alto</span><p>O sistema não age sozinho. Transfere com os fatos verificados.</p></div>
-        <div class="card"><span class="eyebrow">Não fui eu</span><p>O sistema não decide sobre fraude. Transfere para um atendente.</p></div>
+        <div class="card"><p><b>Caso normal.</b> O cliente escolhe a cobrança, confirma e recebe um número de caso verificado.</p></div>
+        <div class="card"><p><b>Caso ambíguo.</b> Se há várias compras idênticas na conta, o sistema pergunta qual é antes de fazer qualquer coisa.</p></div>
+        <div class="card"><p><b>Valor alto.</b> Acima do limite, o sistema não age por conta própria e passa os fatos verificados a um atendente.</p></div>
+        <div class="card"><p><b>Não fui eu.</b> Fraude não é decisão do sistema, então a conversa vai direto para um atendente.</p></div>
       </div>
-      <p class="note"><strong>Casos.</strong> A demo ao vivo foi retirada. Os quatro casos e as linhas da demo continuam no <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">replay da demo</a>.</p>
+      <p class="note">A demo ao vivo foi desativada, mas os quatro casos e suas falas continuam no <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">replay da demo</a>.</p>
       <div class="row">
         <a class="btn alt" href="https://github.com/rdorta27/sentinel-engine">Repositório</a>
       </div>
     </section>
     <section id="screens" aria-labelledby="screens-h">
       <h2 id="screens-h">Capturas de tela</h2>
-      <p class="note">Capturas reais da demonstração em um telefone, em espanhol e português. A demonstração usa dados de teste e a linha de base de palavras-chave. O rodapé de cada tela diz isso. As capturas vêm de <code>scripts/capture_ui_product.py</code>.</p>
+      <p class="note">Capturas da demo em funcionamento em um celular, em espanhol e português. Essa demo usava dados de teste e a linha de base de palavras-chave, como indica o rodapé de cada tela. Foram feitas com <code>scripts/capture_ui_product.py</code>.</p>
       <div class="shots">
         <figure><a href="../screenshots/entry-es-mx-phone.png"><img src="../screenshots/entry-es-mx-phone.png" width="390" height="1683" loading="lazy" alt="Página de entrada da demo em um celular, em espanhol (México), com quatro casos de teste."></a><figcaption>Página de entrada · Espanhol (México)</figcaption></figure>
         <figure><a href="../screenshots/chat-es-mx-phone.png"><img src="../screenshots/chat-es-mx-phone.png" width="390" height="1538" loading="lazy" alt="Chat em um celular, em espanhol (México), depois que um caso verificado é aberto."></a><figcaption>Chat após um caso verificado · Espanhol (México)</figcaption></figure>
@@ -177,7 +176,7 @@
           <h3>Limites</h3>
           <ul>
             <li><b>Dados:</b> sintéticos, apenas em espanhol, para três países. Um modelo escreveu os casos em português.</li>
-            <li><b>Teto:</b> a política deixa resolver <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span> casos simulados (<span data-num-type="ceil_resolvable">Simulação</span>). O sistema resolve todos. Não resolve nenhum outro.</li>
+            <li><b>Teto:</b> a política deixa resolver <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span> casos simulados (<span data-num-type="ceil_resolvable">Simulação</span>). O sistema resolve todos esses e nenhum além deles.</li>
             <li><b>Mocks:</b> o armazém Gold, o login e a sessão, o atendente, o armazém de casos e os valores da política. Cada um mantém o contrato de produção. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">Mocks</a>.</li>
             <li><b>Traduções:</b> um modelo escreveu as páginas em espanhol e português a partir das páginas em inglês. Nenhum falante nativo as revisou.</li>
             <li><b>Números:</b> nenhum número é uma medição de produção.</li>

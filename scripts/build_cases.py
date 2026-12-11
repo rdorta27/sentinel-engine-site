@@ -54,57 +54,57 @@ CASES = [
         "lang": "es-MX line, shown in Spanish (LA)",
         "route": ["msg", "mask", "router", "lookup", "policy", "confirm", "case"],
         "steps": [
-            ("Masking", "The code masks personal identifiers in the text before any model call."),
-            ("Intent router", "The model labels the intent as a charge inquiry. It decides nothing else."),
-            ("Charge lookup", "The code reads the charges of the session account and finds one match."),
-            ("Policy engine", "The code checks the dispute window, the status and the amount. The policy allows the dispute."),
-            ("Confirm box", "The customer confirms the charge. The system opens nothing before that."),
-            ("Case opened", "The code opens the case, reads it back and shows the case number."),
+            ("Masking", "Personal identifiers in the text are masked before any model call."),
+            ("Intent router", "The model reads it as a question about a charge, and that is all it decides."),
+            ("Charge lookup", "Code reads the charges on the session account and finds a single match."),
+            ("Policy engine", "Code checks the dispute window, the status and the amount, and the policy allows the dispute."),
+            ("Confirm box", "The customer confirms the charge; until then, nothing is opened."),
+            ("Case opened", "Code opens the case, reads it back and only then shows the case number."),
         ],
-        "end": "A verified case. The system says that the case exists only after it reads it back.",
+        "end": "A verified case, announced only after the system has read it back.",
     },
     {
         "id": "ambiguous", "tab": "Ambiguous", "title": "Ambiguous case",
-        "setup": "A Colombia account with several charges that could match.",
+        "setup": "A Colombian account with several charges that could be the one.",
         "line": "não reconheço uma cobrança",
         "lang": "pt-BR, then: não reconheço, pode revisar?",
         "route": ["msg", "mask", "router", "lookup", "policy", "ask", "wait"],
         "steps": [
-            ("Masking", "The code masks personal identifiers in the text."),
-            ("Intent router", "The model labels the intent as a charge inquiry."),
-            ("Charge lookup", "The code finds more than one candidate charge."),
-            ("Policy engine", "The text does not name one charge. The code does not guess."),
-            ("Which charge?", "The page shows the candidate charges as chips. The customer picks one."),
-            ("Nothing opens", "No dispute opens and no case exists until the customer picks and confirms."),
+            ("Masking", "Personal identifiers in the text are masked."),
+            ("Intent router", "The model reads it as a question about a charge."),
+            ("Charge lookup", "Code finds more than one charge that fits."),
+            ("Policy engine", "The message does not point to a single charge, and code will not guess."),
+            ("Which charge?", "The candidates appear as chips for the customer to choose from."),
+            ("Nothing opens", "No dispute and no case exist until the customer picks one and confirms."),
         ],
-        "end": "A question, not an action. Nothing opens on the second unclear message either.",
+        "end": "A question instead of an action. A second unclear message does not open anything either.",
     },
     {
         "id": "person", "tab": "A person is needed", "title": "A person is needed",
-        "setup": "An Argentina account. The customer asks for an advisor.",
+        "setup": "An Argentine account where the customer asks for an advisor.",
         "line": "Quiero hablar con un asesor.",
         "lang": "es line. In pt-BR: quero falar com um atendente",
         "route": ["msg", "mask", "router", "lookup", "policy", "handoff", "advisor"],
         "steps": [
-            ("Masking", "The code masks personal identifiers in the text."),
-            ("Intent router", "The model labels the intent as a request for a person."),
-            ("Policy engine", "The first request offers help. A second request files a handoff. The code decides, not the model."),
-            ("Handoff", "The code builds the package for the advisor from its own records."),
-            ("Advisor view", "The advisor reads the package in a read-only view, with the trace of each step."),
+            ("Masking", "Personal identifiers in the text are masked."),
+            ("Intent router", "The model reads it as a request to talk to a person."),
+            ("Policy engine", "The first request gets an offer of help; a second one files a handoff. Code makes that call, not the model."),
+            ("Handoff", "Code assembles the advisor package from its own records."),
+            ("Advisor view", "The advisor opens the package in a read-only view, with the trace of every step."),
         ],
-        "end": "A handoff with the verified facts, so the customer does not repeat the story.",
+        "end": "A handoff that carries the verified facts, so the customer does not have to tell the story twice.",
     },
 ]
 
 PACKAGE = [
-    ("request", "The intent that the system understood. A code, not the customer's words."),
-    ("summary", "A fixed summary of the conversation, built from the turns."),
-    ("conversation", "Each turn as codes and references. No raw transcript."),
-    ("verified_facts", "The charge facts that the code read from the data."),
-    ("actions_taken", "Every step the system tried, with its turn and outcome. Failed steps too."),
-    ("evidence", "References that support the facts."),
+    ("request", "The intent the system understood, stored as a code rather than the customer's words."),
+    ("summary", "A fixed-format summary built from the turns."),
+    ("conversation", "Every turn as codes and references, with no raw transcript."),
+    ("verified_facts", "The charge details code read from the data."),
+    ("actions_taken", "Every step the system attempted, with its turn and outcome, failures included."),
+    ("evidence", "References backing up the facts."),
     ("open_questions", "What the advisor still needs to ask."),
-    ("language, country, phase", "Where the case is and in which language."),
+    ("language, country, phase", "Where the case stands and which language it is in."),
 ]
 
 
@@ -146,8 +146,8 @@ def case_panel(c) -> str:
         fields = "".join(f"<dt><code>{escape(k)}</code></dt><dd>{escape(v)}</dd>" for k, v in PACKAGE)
         extra = (
             '<div class="pkg" id="package"><h3>The handoff package</h3>'
-            "<p>This is the shape of what the advisor receives. It holds no customer identifier and no raw transcript. "
-            "The values come from the conversation, so this page shows the fields only.</p>"
+            "<p>This is what the advisor receives, minus any customer identifier or raw transcript. "
+            "The values depend on each conversation, so only the fields are shown here.</p>"
             f"<dl>{fields}</dl>"
             f'<p class="note">Source: <a href="{REPO}/blob/main/sentinel-ai-core/app/schemas/chat.py">HandoffPackage</a> '
             f'and <a href="{REPO}/blob/main/docs/architecture/mocks.md">the advisor mock</a>.</p></div>'
@@ -188,7 +188,7 @@ def page() -> str:
   <!--site:header-->
   <main id="main">
     <h1>Three cases, one decision map</h1>
-    <p class="lead">The same steps run each time. The code decides where the turn goes. Select a case to light its route.</p>
+    <p class="lead">The steps are always the same; what changes is where code sends the turn. Pick a case to light up its route.</p>
     <div class="switch" role="tablist" aria-label="Demo cases">{tabs}</div>
     <div class="scroller" tabindex="0" aria-label="Decision map, scrolls sideways on a narrow screen">
 {svg()}

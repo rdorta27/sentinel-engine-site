@@ -38,66 +38,66 @@ STEPS = [
     {
         "id": "mask", "title": "Masking", "decides": "code",
         "in": "The text of the customer.",
-        "out": "The same text, with personal identifiers masked. The model never sees the customer id.",
-        "what": "Code masks personal identifiers by pattern. It also refuses a request to reveal the prompt, before any model call.",
-        "stops": [("refuse", "A request to reveal the prompt gets a refusal. The code records the attempt.")],
+        "out": "The same text with personal identifiers masked, so the model never sees the customer id.",
+        "what": "Before any model call, code masks personal identifiers by pattern and turns down any request to reveal the prompt.",
+        "stops": [("refuse", "Asking for the prompt gets a refusal, and the code records the attempt.")],
         "evidence": ["sentinel-ai-core/app/privacy", "docs/build/decisions/004-pii-lifecycle.md"],
     },
     {
         "id": "router", "title": "Intent router", "decides": "model",
         "in": "The masked text.",
-        "out": "One intent label: charge, missing, out of scope or person. For this sample: charge.",
-        "what": "A prompted LLM labels the intent. It decides nothing else. If the model fails, the keyword baseline answers the turn.",
+        "out": "A single intent label (charge, missing, out of scope or person). Here it is charge.",
+        "what": "A prompted LLM labels the intent and decides nothing else. If the call fails, the keyword baseline takes over for that turn.",
         "stops": [
-            ("clarify", "Label missing: not enough information. The system asks."),
-            ("refuse", "Label out of scope: the system does not act."),
-            ("handoff", "Label person: the customer asks for an advisor."),
+            ("clarify", "Label missing: there is not enough to go on, so the system asks."),
+            ("refuse", "Label out of scope: the system takes no action."),
+            ("handoff", "Label person: the customer wants to talk to an advisor."),
         ],
         "evidence": ["docs/build/decisions/016-router-models.md", "evidence/evaluation-runs/2024Q4-eval-v8/summary.json"],
     },
     {
         "id": "lookup", "title": "Charge lookup", "decides": "code",
-        "in": "The session account and the words of the customer: amount, merchant, date.",
-        "out": "The candidate charges of this account. For this sample: one match, Cafe Central, 320 MXN (demo data).",
-        "what": "A session-bound tool reads the charges. The code narrows the list with the words of the customer.",
+        "in": "The account in session, plus the amount, merchant and date the customer mentioned.",
+        "out": "The charges on this account that could match. Here there is exactly one: Cafe Central, 320 MXN (demo data).",
+        "what": "A tool bound to the session reads the charges, and code narrows the list using what the customer said.",
         "stops": [
-            ("clarify", "Several candidates, or none for the date: the system shows the charges and asks which one."),
-            ("handoff", "Three failed lookups hand off without an action."),
+            ("clarify", "Several candidates, or none on that date: the system lists the charges and asks which one."),
+            ("handoff", "After three failed lookups, the turn goes to an advisor with no action taken."),
         ],
         "evidence": ["sentinel-ai-core/app/tools", "docs/build/conversation.md"],
     },
     {
         "id": "policy", "title": "Policy engine", "decides": "code",
-        "in": "The facts of the charge and the policy of the country.",
-        "out": "A decision with a rule id: allow, refuse or hand off. For this sample: allow.",
-        "what": "Code checks the window, the status, the amount and the fraud rule. A later question of why gets this stored decision.",
+        "in": "The facts of the charge and the policy for the country.",
+        "out": "A decision (allow, refuse or hand off) with its rule id. Here it is allow.",
+        "what": "Code checks the dispute window, the status, the amount and the fraud rule. If the customer later asks why, this stored decision is the answer.",
         "stops": [
-            ("refuse", "Outside the window, or a status that cannot be disputed."),
-            ("handoff", "A high amount, or a fraud signal. A person decides."),
+            ("refuse", "The charge is outside the window, or its status cannot be disputed."),
+            ("handoff", "A high amount or a fraud signal, which a person has to decide."),
         ],
         "evidence": ["docs/build/decisions/021-dispute-policy-sources.md", "docs/rationale/policy-sources.md"],
     },
     {
         "id": "confirm", "title": "Confirmation", "decides": "code",
         "in": "The allowed charge.",
-        "out": "A confirm box with the verified facts. The customer confirms or not.",
-        "what": "The system opens nothing before the customer confirms. A confirm opens only the charge of the box that the customer saw.",
-        "stops": [("clarify", "The customer does not confirm, or names another charge. The box closes and nothing opens.")],
+        "out": "A confirm box showing the verified facts, for the customer to accept or decline.",
+        "what": "Nothing is opened until the customer confirms, and a confirmation only ever applies to the charge shown in that box.",
+        "stops": [("clarify", "If the customer declines or names another charge, the box closes and nothing is opened.")],
         "evidence": ["docs/build/conversation.md"],
     },
     {
         "id": "open", "title": "Case opening", "decides": "code",
         "in": "The confirmed charge.",
         "out": "A case record in the case store.",
-        "what": "A tool writes the case. The system counts only an action that the tool confirms. A timeout is not a success.",
-        "stops": [("handoff", "A step that fails is not reported as done. The package for the advisor lists it.")],
+        "what": "A tool writes the case, and the system only counts actions the tool confirms; a timeout does not count as success.",
+        "stops": [("handoff", "A failed step is never reported as done; it shows up in the advisor package instead.")],
         "evidence": ["sentinel-ai-core/app/models/dispute_case.py", "docs/architecture/mocks.md"],
     },
     {
         "id": "readback", "title": "Read-back", "decides": "code",
         "in": "The case reference.",
         "out": "The case number, shown to the customer.",
-        "what": "The code reads the case back from the store. The system says that the case exists only after this read.",
+        "what": "Code reads the case back from the store, and only then does the system tell the customer it exists.",
         "stops": [],
         "evidence": ["docs/architecture/specification.md"],
     },
@@ -161,7 +161,7 @@ def page() -> str:
   <!--site:header-->
   <main id="main">
     <h1>One chat turn</h1>
-    <p class="lead">The customer writes one message. Seven steps follow. The model decides one of them. The code decides the rest.</p>
+    <p class="lead">One message from the customer sets off seven steps. The model is in charge of one of them; code handles the other six.</p>
     <div class="switch" role="radiogroup" aria-label="Sample message">{radios}</div>
     {quotes}
     <ol class="steps" aria-label="Steps of the turn">
