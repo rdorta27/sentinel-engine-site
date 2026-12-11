@@ -42,20 +42,20 @@ main { display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; }
 
     <section id="concept" aria-labelledby="concept-h">
       <h2 id="concept-h">Concepto</h2>
-      <p>Un banco hace tres preguntas: ¿puede llegar a producción?, ¿es seguro?, ¿podemos confiar en las cifras? Esta página responde cada pregunta con evidencia y límites.</p>
+      <p>Los bancos suelen preguntar lo mismo: ¿puede llegar a producción?, ¿es seguro?, ¿se puede confiar en los números? Esta página responde cada pregunta con su evidencia y sus límites.</p>
     </section>
 
     <section id="analogy" aria-labelledby="analogy-h">
-      <h2 id="analogy-h">Analogía física</h2>
-      <p>Piensa en una sucursal bancaria. El modelo es el empleado que escucha. La política es el manual de reglas. El código es el cajero que revisa el recibo antes de mover dinero.</p>
+      <h2 id="analogy-h">Una analogía</h2>
+      <p>Imagina una sucursal bancaria. El modelo es el empleado del mostrador que escucha al cliente, la política es el reglamento de la trastienda y el código es el cajero que no mueve dinero hasta que el comprobante cuadra.</p>
     </section>
 
     <section id="mechanics" aria-labelledby="mechanics-h">
-      <h2 id="mechanics-h">Mecánica técnica</h2>
+      <h2 id="mechanics-h">Cómo funciona</h2>
 
     <section id="production" aria-labelledby="production-h">
       <h3 id="production-h">Camino a producción</h3>
-      <p class="note">El prototipo ejecuta el mismo código que producción, con los mocks documentados. Esta lista nombra solo lo que debe cambiar. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/specification.md#path-to-production">Tabla completa</a>.</p>
+      <p class="note">El prototipo ya corre código de producción; solo cambian los mocks documentados. La lista cubre únicamente lo que tendría que cambiar. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/specification.md#path-to-production">Tabla completa</a>.</p>
       <ul>
         <li><b>Identidad.</b> Hoy hay una sesión de prueba; antes de producción, el proveedor de identidad del banco y Azure Key Vault.</li>
         <li><b>Estado.</b> Hoy, SQLite en una réplica; antes de producción, PostgreSQL para más de una instancia.</li>
@@ -71,7 +71,7 @@ main { display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; }
 
     <section id="reproduce" aria-labelledby="reproduce-h">
       <h3 id="reproduce-h">Compruébalo tú mismo</h3>
-      <p>Puedes comprobar la evidencia y reproducir una corrida congelada sin conexión. No necesitas ninguna clave de modelo, ningún dato bancario ni ninguna credencial de nube. La configuración completa está en <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Ejecútalo localmente</a>.</p>
+      <p>Cualquiera puede revisar la evidencia y reproducir una corrida congelada sin conexión, sin clave de modelo, datos del banco ni credenciales de nube. Las instrucciones completas están en <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Ejecútalo localmente</a>.</p>
 <pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
 cd sentinel-engine/sentinel-ai-core
 python3 -m venv .venv && source .venv/bin/activate
@@ -79,7 +79,7 @@ pip install -e ".[dev,eval]"
 export SENTINEL_LLM_CHEAP_MODEL=accounts/fireworks/models/glm-5p3-flash
 export SENTINEL_LLM_STRONG_MODEL=accounts/fireworks/models/glm-5p3-flash
 python3 -m eval.run verify 2024Q4-train-v1</code></pre>
-      <p class="note">Los dos nombres de modelo son públicos. No son claves. El comando <code>verify</code> no hace ninguna llamada en vivo. Recalcula una corrida congelada a partir de sus grabaciones. Compara el resultado con el <code>summary.json</code> de la corrida. Al momento de escribir esto, <code>2024Q4-train-v1</code>, <code>2024Q4-resolution-v1</code> y <code>2024Q4-resolution-v2</code> coinciden. El equipo nunca edita una corrida congelada. Una nueva medición es una nueva corrida. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/evidence/README.md#evaluation-runs">Índice de evidencia</a>.</p>
+      <p class="note">Los dos nombres de modelo son identificadores públicos, no claves. <code>verify</code> no hace llamadas en vivo: recalcula una corrida congelada desde sus grabaciones y compara el resultado con el <code>summary.json</code> de esa corrida. Al momento de escribir esto, <code>2024Q4-train-v1</code>, <code>2024Q4-resolution-v1</code> y <code>2024Q4-resolution-v2</code> coinciden. Las corridas congeladas nunca se editan; una medición nueva es una corrida nueva. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/evidence/README.md#evaluation-runs">Índice de evidencia</a>.</p>
       <p class="note">La suite de ataques escribe una corrida nueva solo cuando lo pides: <code>SENTINEL_WRITE_EVIDENCE=1 python3 -m pytest tests/adversarial -q</code>.</p>
     </section>
 
@@ -89,53 +89,53 @@ python3 -m eval.run verify 2024Q4-train-v1</code></pre>
         <div class="card">
           <h3>Lo que el modelo nunca recibe</h3>
           <ul>
-            <li>El id del cliente. La sesión vincula las herramientas.</li>
-            <li>Identificadores personales. El código los enmascara por patrón antes de cualquier llamada al modelo.</li>
-            <li>La decisión. El modelo etiqueta la intención. Decide el motor de políticas.</li>
+            <li>El id del cliente, porque las herramientas están ligadas a la sesión.</li>
+            <li>Los identificadores personales, que el código enmascara por patrón antes de cualquier llamada al modelo.</li>
+            <li>La decisión misma. El modelo nombra la intención y el motor de políticas decide.</li>
           </ul>
-          <p class="note">Límite: el enmascaramiento solo encuentra los patrones que conoce. No encuentra otros datos personales. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/004-pii-lifecycle.md">Decisión 004</a>.</p>
+          <p class="note">Límite: el enmascarado solo detecta los patrones que conoce, así que otros datos personales pueden pasar. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/004-pii-lifecycle.md">Decisión 004</a>.</p>
         </div>
         <div class="card">
           <h3>Cada decisión tiene una razón</h3>
           <ul>
             <li>El motor de políticas devuelve un id de regla con cada decisión.</li>
-            <li>Un «¿por qué?» posterior recibe la decisión guardada. El modelo no inventa una respuesta nueva.</li>
-            <li>El asesor ve la traza de cada paso.</li>
+            <li>Si el cliente pregunta después "¿por qué?", recibe la decisión guardada y no una respuesta nueva del modelo.</li>
+            <li>Los asesores pueden seguir la traza de cada paso.</li>
           </ul>
         </div>
         <div class="card">
           <span class="tag test" data-num-type="adv_attempted">Suite de pruebas</span>
           <h3>Ataques</h3>
-          <p><strong data-num="adv_rate">0/42</strong> resultados inseguros en <span data-num="adv_attempted">42</span> ataques. La suite cuenta <span data-num="adv_mock">3</span> intentos de inyección como seguros solo con el modelo mock. También los ejecutamos con el modelo real: <span data-num="adv_real">0/3</span> inseguros. Lo declaramos.</p>
+          <p><strong data-num="adv_rate">0/42</strong> resultados inseguros en <span data-num="adv_attempted">42</span> ataques. <span data-num="adv_mock">3</span> intentos de inyección cuentan como seguros solo frente al modelo mock, así que también los corrimos en el modelo real: <span data-num="adv_real">0/3</span> inseguros.</p>
           <span class="src">evidence/adversarial/20261005T014816Z · totals; evidence/adversarial/20261005T204313Z · totals</span>
         </div>
         <div class="card">
           <h3>Límites de equidad</h3>
           <ul>
-            <li>Los datos no tienen segmento de cliente para los casos de resolución, así que no mostramos desglose por segmento.</li>
-            <li>Los números por idioma y por país son descriptivos. Cada grupo es pequeño.</li>
+            <li>Los casos de resolución no traen segmento de cliente, así que no hay desglose por segmento que mostrar.</li>
+            <li>Las cifras por idioma y país son solo descriptivas; todos los grupos son pequeños.</li>
           </ul>
         </div>
       </div>
       <h3>Resultados por idioma</h3>
-      <p class="note"><span data-num-type="lang_es_ar">Simulación</span>. Exactitud de intención del router LLM en los casos sellados de prueba. Cada variante tiene los mismos casos, escritos en esa variante. El router obtiene lo mismo en cada variante. Ver el <a href="diagrams/evidence.html#language">explorador de evidencia</a>.</p>
+      <p class="note"><span data-num-type="lang_es_ar">Simulación</span>. Exactitud de intención del enrutador LLM en los casos reservados y sellados, con los mismos casos reescritos para cada variante. El puntaje no cambia entre variantes. Mira el <a href="diagrams/evidence.html#language">explorador de evidencia</a>.</p>
       <div class="langs">
         <div class="card"><span class="eyebrow">es-AR</span><span class="big" data-num="lang_es_ar">81.8%</span><p>en <span data-num-den="lang_es_ar">77</span> casos</p></div>
         <div class="card"><span class="eyebrow">es-CO</span><span class="big" data-num="lang_es_co">81.8%</span><p>en <span data-num-den="lang_es_co">77</span> casos</p></div>
         <div class="card"><span class="eyebrow">es-MX</span><span class="big" data-num="lang_es_mx">81.8%</span><p>en <span data-num-den="lang_es_mx">77</span> casos</p></div>
         <div class="card"><span class="eyebrow">pt-BR</span><span class="big" data-num="lang_pt_br">81.8%</span><p>en <span data-num-den="lang_pt_br">77</span> casos</p></div>
       </div>
-      <p class="note">Un modelo escribió los casos en portugués. Ningún hablante nativo los revisó. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/018-evaluation-acceptance.md">Decisión 018</a>.</p>
+      <p class="note">Los casos en portugués los escribió un modelo y ningún hablante nativo los revisó. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/018-evaluation-acceptance.md">Decisión 018</a>.</p>
     </section>
 
     <section id="questions" aria-labelledby="questions-h">
       <h3 id="questions-h">Preguntas frecuentes</h3>
-      <details><summary>¿Está en producción?</summary><p>No. Es un prototipo. Ejecuta el código que ejecutaría producción, con mocks documentados. Ningún número de este sitio es una medición de producción.</p></details>
-      <details><summary>¿Qué es un mock?</summary><p>Un sustituto con el mismo contrato que la pieza de producción. Producción reemplaza el backend y conserva el código. La <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">página de mocks</a> lista cada uno con su límite. El <a href="diagrams/architecture.html">diagrama de arquitectura</a> los marca.</p></details>
-      <details><summary>¿Por qué el techo de resolución es <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span>?</summary><p>La política deja resolver solo esos casos simulados. Los demás casos deben terminar en un traspaso o en una pregunta. Tanto la línea base como el enrutador LLM resuelven todos los casos bajo el techo. El conjunto no puede distinguirlos en resolución.</p></details>
-      <details><summary>Entonces, ¿qué aporta el enrutador LLM?</summary><p>Etiqueta mejor la intención. Obtiene <span data-num="intent_router">81.8%</span> frente a <span data-num="intent_baseline">69.2%</span> de la línea base de palabras clave en <span data-num-den="intent_router">308</span> turnos reservados. Es una simulación con casos escritos por el equipo.</p></details>
-      <details><summary>¿Decide el modelo?</summary><p>No. El modelo etiqueta la intención. El código enmascara, busca, decide, actúa y vuelve a leer el caso.</p></details>
-      <details><summary>¿Qué requeriría un piloto?</summary><p>La lista del camino a producción nombra el trabajo: identidad, estado, Gold, política, traspaso, LLM, capacidad y monitoreo. Ninguna fecha ni precio forma parte de este prototipo.</p></details>
+      <details><summary>¿Está en producción?</summary><p>No, es un prototipo. Corre el código que correría producción, con mocks documentados, y ningún número de este sitio viene de producción.</p></details>
+      <details><summary>¿Qué es un mock?</summary><p>Un sustituto que respeta el mismo contrato que la pieza real, así que pasar a producción cambia el backend y deja el código como está. La <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">página de mocks</a> los lista con su límite. El <a href="diagrams/architecture.html">diagrama de arquitectura</a> los marca.</p></details>
+      <details><summary>¿Por qué el techo de resolución es <span data-num="ceil_resolvable">16</span> de <span data-num-den="ceil_resolvable">56</span>?</summary><p>Son los únicos casos simulados que la política deja resolver; el resto tiene que terminar en un traspaso o una pregunta. La línea base y el enrutador LLM resuelven todos los casos bajo ese techo, así que este conjunto no los distingue en resolución.</p></details>
+      <details><summary>Entonces, ¿qué aporta el enrutador LLM?</summary><p>Etiqueta mejor la intención. Obtiene <span data-num="intent_router">81.8%</span> frente a <span data-num="intent_baseline">69.2%</span> de la línea base de palabras clave en <span data-num-den="intent_router">308</span> turnos reservados, en una simulación con casos escritos por el equipo.</p></details>
+      <details><summary>¿Decide el modelo?</summary><p>No. El modelo solo nombra la intención; el enmascarado, la consulta, la decisión, la acción y la relectura se hacen en código.</p></details>
+      <details><summary>¿Qué requeriría un piloto?</summary><p>El trabajo está en el camino a producción: identidad, estado, Gold, política, traspaso, LLM, capacidad y monitoreo. El prototipo no trae fecha ni precio.</p></details>
     </section>
     </section>
   </main>

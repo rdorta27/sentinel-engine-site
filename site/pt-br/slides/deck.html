@@ -30,31 +30,31 @@
       <div class="card"><span class="big" data-num-round="problem_dispute_hours">390+</span><p>horas de atendente por mês em disputas</p></div>
       <div class="card"><span class="big" data-num="problem_dispute_resolved">43,6%</span><p>das chamadas por disputas terminam resolvidas</p></div>
     </div>
-    <p class="srcnote">Dados bancários do hackathon. São sintéticos. <code>evidence/problem/dev-v1/summary.json</code></p>
+    <p class="srcnote">Dados bancários sintéticos fornecidos pelo hackathon. <code>evidence/problem/dev-v1/summary.json</code></p>
   </div>
 </div>
 </section>
 <section class="slide" id="s2" aria-label="O quê">
 <div class="bar"><span class="mark"><img src="../../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 2 / 6</span></div>
-<h1>Conheça o Sentinel. <span>Um caso verificado em uma conversa, ou um atendente que já tem os fatos.</span></h1>
+<h1>Uma conversa <span>que termina em um caso verificado ou com um atendente que já tem os fatos.</span></h1>
 <div class="cols">
   <div class="col">
-    <div class="panel"><span class="eyebrow">No app do banco</span>
+    <div class="panel">
       <div class="mini"><div class="line"><span>Cafe Central</span><span>320,00 MXN</span></div>
       <span class="ok">Fato verificado na sua conta</span><div class="fake" aria-hidden="true">Sim, abrir a disputa</div></div></div>
     <ul>
       <li>Fala espanhol (es-MX, es-CO, es-AR) e português (pt-BR).</li>
-      <li>Abre uma disputa só quando a política permite e o cliente confirma.</li>
-      <li>Dá um número de caso só depois de reler o caso.</li>
+      <li>Só abre uma contestação se a política permitir e o cliente confirmar.</li>
+      <li>Não mostra um número de caso até ler o caso de volta.</li>
     </ul>
   </div>
   <div class="col">
     <h2>Quatro casos de demonstração</h2>
     <div class="grid2">
       <div class="card"><span class="eyebrow">Normal</span><p>Uma cobrança, uma confirmação, um número de caso.</p></div>
-      <div class="card"><span class="eyebrow">Ambíguo</span><p>Duas compras iguais. Pergunta qual.</p></div>
+      <div class="card"><span class="eyebrow">Ambíguo</span><p>Duas compras idênticas, então pergunta qual.</p></div>
       <div class="card"><span class="eyebrow">Valor alto</span><p>Passa o caso a um atendente, com os fatos.</p></div>
-      <div class="card"><span class="eyebrow">Não fui eu</span><p>Não julga a fraude. Um atendente julga.</p></div>
+      <div class="card"><span class="eyebrow">Não fui eu</span><p>Fraude quem julga é um atendente, não o sistema.</p></div>
     </div>
     <p class="foot">Projeto de hackathon arquivado. A demo e o vídeo foram retirados.</p>
   </div>
@@ -67,22 +67,22 @@
 <div class="decisions" aria-label="Decisões técnicas principais">
   <div><b>Política em código</b><span>O modelo não pode aprovar o que a política recusa.</span></div>
   <div><b>Primeiro, mascarar</b><span>Os dados pessoais nunca chegam ao modelo.</span></div>
-  <div><b>Um modelo pequeno</b><span>Só lê a intenção. Se falhar, responde um reserva por palavras-chave.</span></div>
-  <div><b>Um serviço</b><span>Um serviço FastAPI no Azure. Simples de operar e de auditar.</span></div>
+  <div><b>Um modelo pequeno</b><span>Só lê a intenção, e se falhar responde um reserva por palavras-chave.</span></div>
+  <div><b>Um serviço</b><span>Um único serviço FastAPI no Azure, fácil de operar e de auditar.</span></div>
 </div>
 </section>
 <section class="slide" id="s4" aria-label="Prova">
 <div class="bar"><span class="mark"><img src="../../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 4 / 6</span></div>
-<h1>Confiança que se pode medir. <span>Cada número tem sua fonte.</span></h1>
+<h1>O que medimos, <span>e de onde vem cada número.</span></h1>
 <div class="cols">
   <div class="col">
     <h2>Segurança</h2>
     <div class="card"><span class="tag test" data-num-type="adv_attempted">Suíte de testes</span>
       <span class="big" data-num="adv_rate">0/42</span>
-      <p>ataques terminam em um resultado inseguro. O código bloqueia <span data-num="adv_blocked">38</span>. Os <span data-num="adv_mock">3</span> que passam só com um modelo simulado também são seguros com o modelo real (<span data-num="adv_real">0/3</span> inseguros).</p></div>
+      <p>ataques terminam em um resultado inseguro. O código bloqueia <span data-num="adv_blocked">38</span>, e os <span data-num="adv_mock">3</span> que passam só com um modelo mock também resistiram no real (<span data-num="adv_real">0/3</span> inseguros).</p></div>
     <div class="card"><span class="tag" data-num-type="res_unsafe">Simulação</span>
       <span class="big" data-num="res_unsafe">0/56</span>
-      <p>casos de contestação terminam inseguros. Resolve cada caso que a política permite (<span data-num="ceil_resolved">16</span> de <span data-num-den="ceil_resolved">16</span>) e transfere o resto.</p></div>
+      <p>casos de contestação terminam inseguros. Cada caso que a política permite é resolvido (<span data-num="ceil_resolved">16</span> de <span data-num-den="ceil_resolved">16</span>) e o resto é transferido.</p></div>
   </div>
   <div class="col">
     <h2>Compreensão</h2>
@@ -90,14 +90,14 @@
       <span class="big" data-num="intent_router">81,8%</span>
       <p>de <span data-num-den="intent_router">308</span> turnos de teste selados entendidos bem. Um sistema de palavras-chave obtém <span data-num="intent_baseline">69,2%</span>.</p></div>
     <div class="card"><span class="tag" data-num-type="intent_v3">Simulação</span>
-      <p><b>Segurança antes da acurácia.</b> Um prompt mais novo obteve <span data-num="intent_v3">97,4%</span>, mas escreveu <span data-num="v3_unsafe">4</span> rascunhos inseguros de <span data-num-den="v3_unsafe">93</span>. Não o colocamos em serviço.</p></div>
+      <p><b>Segurança antes da acurácia.</b> Um prompt mais novo marcou <span data-num="intent_v3">97,4%</span>, mas escreveu <span data-num="v3_unsafe">4</span> rascunhos inseguros de <span data-num-den="v3_unsafe">93</span>, então nunca foi lançado.</p></div>
   </div>
 </div>
 <p class="foot srcnote">Fontes: <code>evidence/adversarial</code>, <code>evaluation-runs/2024Q4-eval-v8</code>, <code>2024Q4-resolution-v2</code> e <code>-gap-v1</code>. Uma simulação não é uma medição de produção. <code>router_v2 · prompt v2 · bundle_hash 2efe5962…</code></p>
 </section>
 <section class="slide" id="s5" aria-label="Para o banco">
 <div class="bar"><span class="mark"><img src="../../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 5 / 6</span></div>
-<h1>Pronto para sua equipe de risco. <span>Cada decisão tem um motivo.</span></h1>
+<h1>Feito para ser auditado <span>pela equipe de risco do banco.</span></h1>
 <div class="cols">
   <div class="col">
     <h2>O atendente recebe um dossiê, não um formulário em branco</h2>
@@ -118,7 +118,7 @@
       <li>O modelo nunca vê o id do cliente. O código mascara antes os dados pessoais.</li>
       <li>Um número de caso aparece só depois que o código relê o caso.</li>
       <li>Cada turno fica registrado com seu rastro, custo e latência, por país.</li>
-      <li>Sua marca: o nome e a cor do banco vêm da configuração.</li>
+      <li>O nome e a cor do banco vêm da configuração.</li>
     </ul>
     <div class="card"><span class="tag" data-num-type="cost_per_resolution">Simulação</span>
       <span class="big mid" data-num="cost_per_resolution">USD 0,0006</span>

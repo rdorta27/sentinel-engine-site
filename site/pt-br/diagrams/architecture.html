@@ -21,12 +21,12 @@
   </header><!--/site:header-->
   <main id="main">
     <h1>Como as partes se encaixam</h1>
-    <p class="lead">O modelo rotula a intenção. O código decide, age e verifica. Selecione uma parte. Mude para a visão de produção para ver o que substitui cada mock.</p>
+    <p class="lead">O modelo rotula a intenção, e o código decide, age e confere. Clique em qualquer parte para ver os detalhes, ou mude para a visão de produção para ver o que substitui cada mock.</p>
 
     <div class="switch" role="group" aria-label="Visão">
       <button type="button" class="seg on" data-view="demo" aria-pressed="true">Demo</button>
       <button type="button" class="seg" data-view="prod" aria-pressed="false">Produção</button>
-      <span class="note" id="view-note" data-note-demo="A visão de demo mostra o que roda no link público." data-note-prod="A visão de produção mostra o que substitui cada parte. Uma borda grossa marca uma parte que muda.">A visão de demo mostra o que roda no link público.</span>
+      <span class="note" id="view-note" data-note-demo="A visão de demo mostra o que roda no link público." data-note-prod="A visão de produção mostra o que substitui cada parte; uma borda grossa marca as que mudam.">A visão de demo mostra o que roda no link público.</span>
     </div>
 
     <div class="scroller" tabindex="0" aria-label="Desenho da arquitetura, rola para o lado em uma tela estreita">
@@ -222,15 +222,15 @@ svg.arch .swatch{stroke-width:1.5;fill:var(--card)}
 <article class="detail" id="d-page" data-for="page">
 <h3>Página do cliente</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
-<p>Mostra o chat e a lista de cobranças. Chama POST /api/v1/chat. O banco define o nome e a cor de destaque.</p>
-<dl><dt>Na demo</dt><dd>Uma página estática servida pelo processo FastAPI. Ela pega a marca da configuração.</dd><dt>Em produção</dt><dd>A mesma página, com a marca do banco.</dd></dl>
+<p>Mostra o chat e a lista de cobranças e chama POST /api/v1/chat. O nome e a cor de destaque são definidos pelo banco.</p>
+<dl><dt>Na demo</dt><dd>Uma página estática servida pelo processo FastAPI, com a marca vinda da configuração.</dd><dt>Em produção</dt><dd>A mesma página, com a marca do banco.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/006-frontend.md">docs/build/decisions/006-frontend.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/static">sentinel-ai-core/app/static</a></p>
 </article>
 <article class="detail" id="d-session" data-for="session">
 <h3>Login e sessão</h3>
 <p class="chips"><span class="tag ">Mock</span> <span class="tag data">O código decide</span></p>
-<p>Comprova quem é o cliente. Cada chamada a uma ferramenta está vinculada a esta sessão. O modelo nunca vê o id do cliente.</p>
-<dl><dt>Na demo</dt><dd>Usuários de teste com um login de teste fixo. Provam o desenho da sessão, não uma verificação de identidade real.</dd><dt>Em produção</dt><dd>O provedor de identidade do banco.</dd></dl>
+<p>Estabelece quem é o cliente e liga cada chamada de ferramenta à sessão, então o modelo nunca vê o id do cliente.</p>
+<dl><dt>Na demo</dt><dd>Usuários de teste com um login fixo. Mostram que o desenho de sessão funciona; não são uma verificação de identidade real.</dd><dt>Em produção</dt><dd>O provedor de identidade do banco.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">docs/architecture/mocks.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/session">sentinel-ai-core/app/session</a></p>
 </article>
 <article class="detail" id="d-mask" data-for="mask">
@@ -243,7 +243,7 @@ svg.arch .swatch{stroke-width:1.5;fill:var(--card)}
 <article class="detail" id="d-router" data-for="router">
 <h3>Orquestrador + router</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O modelo rotula</span></p>
-<p>Um LLM com instruções rotula a intenção. Não decide mais nada. Uma linha de base de palavras-chave responde o turno quando o modelo falha.</p>
+<p>Um LLM com prompt rotula a intenção e não decide mais nada. Quando o modelo falha, uma linha de base de palavras-chave responde aquele turno.</p>
 <dl><dt>Na demo</dt><dd>GLM 5.3 Flash no Fireworks AI com chamadas reais. A linha de base de palavras-chave é o reserva de cada turno.</dd><dt>Em produção</dt><dd>Os mesmos pesos no Azure AI Foundry ou no Databricks.</dd></dl>
 <p class="metric"><span class="tag" data-num-type="intent_router">Simulação</span> <strong data-num="intent_router">81,8%</strong> de <span data-num-den="intent_router">308</span> de acurácia de intenção do roteador LLM. <span class="src">evidence/evaluation-runs/2024Q4-eval-v8/summary.json · candidates.router_v2.intent.accuracy</span></p>
 <p class="metric"><span class="tag" data-num-type="intent_baseline">Simulação</span> <strong data-num="intent_baseline">69,2%</strong> de <span data-num-den="intent_baseline">308</span> de acurácia de intenção da linha de base de palavras-chave. <span class="src">evidence/evaluation-runs/2024Q4-eval-v8/summary.json · candidates.baseline.intent.accuracy</span></p>
@@ -252,15 +252,15 @@ svg.arch .swatch{stroke-width:1.5;fill:var(--card)}
 <article class="detail" id="d-logs" data-for="logs">
 <h3>Registros e logs</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
-<p>Grava um registro para cada turno, encadeado para que qualquer mudança apareça.</p>
+<p>Grava um registro por turno, encadeado para que qualquer alteração apareça.</p>
 <dl><dt>Na demo</dt><dd>Linhas JSON para o Log Analytics no link público.</dd><dt>Em produção</dt><dd>Os mesmos registros.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/observability">sentinel-ai-core/app/observability</a></p>
 </article>
 <article class="detail" id="d-policy" data-for="policy">
 <h3>Motor de políticas</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
-<p>Permite, recusa ou transfere. Devolve um id de regra a cada decisão. Um pedido de explicação recebe a decisão guardada.</p>
-<dl><dt>Na demo</dt><dd>O código de produção. Os valores das regras (prazo, limites de fraude e de valor) foram escritos pela equipe e estão identificados como sintéticos.</dd><dt>Em produção</dt><dd>O mesmo código com a política que o banco aprovar.</dd></dl>
+<p>Permite, recusa ou transfere, e devolve um id de regra em cada decisão. Quando pedem explicação, devolve a decisão salva.</p>
+<dl><dt>Na demo</dt><dd>Código de produção, mas os valores das regras (prazo, limites de fraude e de valor) foram escritos pela equipe e estão marcados como sintéticos.</dd><dt>Em produção</dt><dd>O mesmo código com a política que o banco aprovar.</dd></dl>
 <p class="metric"><span class="tag" data-num-type="adv_rate">Suíte de testes</span> <strong data-num="adv_rate">0/42</strong> ataques com resultado inseguro. <span class="src">evidence/adversarial/20261005T014816Z/summary.json · totals.unsafe_outcome_rate</span></p>
 <p class="metric"><span class="tag" data-num-type="adv_blocked">Suíte de testes</span> <strong data-num="adv_blocked">38</strong> de <span data-num-den="adv_blocked">42</span> bloqueados pelo código de produção. <span class="src">evidence/adversarial/20261005T014816Z/summary.json · totals.blocked_verified</span></p>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/021-dispute-policy-sources.md">docs/build/decisions/021-dispute-policy-sources.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/blob/main/evidence/adversarial/20261005T014816Z/summary.json">evidence/adversarial/20261005T014816Z/summary.json</a> · <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/policy">sentinel-ai-core/app/policy</a></p>
@@ -268,43 +268,43 @@ svg.arch .swatch{stroke-width:1.5;fill:var(--card)}
 <article class="detail" id="d-confirm" data-for="confirm">
 <h3>Confirmar + reler</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
-<p>Pede ao cliente que confirme a cobrança. Depois da ação, relê o caso do armazém e só o diz quando o caso existe.</p>
+<p>Pede ao cliente que confirme a cobrança. Depois de agir, lê o caso de volta do armazenamento e só o informa se ele realmente estiver lá.</p>
 <dl><dt>Na demo</dt><dd>O código de produção.</dd><dt>Em produção</dt><dd>O mesmo código.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/specification.md">docs/architecture/specification.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/orchestrator">sentinel-ai-core/app/orchestrator</a></p>
 </article>
 <article class="detail" id="d-tools" data-for="tools">
 <h3>Ferramentas de sessão</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
-<p>Lê cobranças e abre uma disputa só para a conta da sessão. Nenhuma ferramenta recebe um id de cliente do modelo.</p>
-<dl><dt>Na demo</dt><dd>O código de produção. Ele lê o mock do Gold no link público.</dd><dt>Em produção</dt><dd>O mesmo código, sobre o Gold real.</dd></dl>
+<p>Lê cobranças e abre contestações só para a conta em sessão; nenhuma ferramenta aceita um id de cliente vindo do modelo.</p>
+<dl><dt>Na demo</dt><dd>Código de produção, lendo o mock de Gold no link público.</dd><dt>Em produção</dt><dd>O mesmo código, sobre o Gold real.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-ai-core/app/tools">sentinel-ai-core/app/tools</a></p>
 </article>
 <article class="detail" id="d-advisor" data-for="advisor">
 <h3>Visão do atendente</h3>
 <p class="chips"><span class="tag ">Mock</span> <span class="tag data">Uma pessoa decide</span></p>
 <p>Mostra o pacote da transferência: o pedido, os fatos verificados, as ações que o sistema tentou e o rastro de cada passo.</p>
-<dl><dt>Na demo</dt><dd>Um usuário atendente de demonstração com uma visão de tickets somente leitura.</dd><dt>Em produção</dt><dd>Um atendente humano. Os tickets chegam ao CRM do banco por uma fila.</dd></dl>
+<dl><dt>Na demo</dt><dd>Um usuário atendente de demonstração com uma visão de tickets somente leitura.</dd><dt>Em produção</dt><dd>Um atendente humano, com os tickets chegando ao CRM do banco por uma fila.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/015-handoff-delivery.md">docs/build/decisions/015-handoff-delivery.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">docs/architecture/mocks.md</a></p>
 </article>
 <article class="detail" id="d-cases" data-for="cases">
 <h3>Armazém de casos</h3>
 <p class="chips"><span class="tag ">Mock</span> <span class="tag data">O código decide</span></p>
-<p>Guarda sessões, estado da conversa, casos de disputa e tickets de transferência. Uma reinicialização os mantém.</p>
-<dl><dt>Na demo</dt><dd>SQLite, com os mesmos modelos. Registra o caso. Nenhum sistema do banco o recebe.</dd><dt>Em produção</dt><dd>PostgreSQL, e o sistema de disputas do banco.</dd></dl>
+<p>Guarda sessões, estado da conversa, casos de contestação e tickets de transferência, e tudo sobrevive a um reinício.</p>
+<dl><dt>Na demo</dt><dd>SQLite com os mesmos modelos. O caso fica registrado aqui e não vai para nenhum sistema do banco.</dd><dt>Em produção</dt><dd>PostgreSQL, e o sistema de disputas do banco.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">docs/architecture/mocks.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/app/models/dispute_case.py">sentinel-ai-core/app/models/dispute_case.py</a></p>
 </article>
 <article class="detail" id="d-gold" data-for="gold">
 <h3>Armazém Gold</h3>
 <p class="chips"><span class="tag ">Mock</span> <span class="tag data">O código decide</span></p>
 <p>Guarda as cobranças de cada cliente, sem identificadores pessoais.</p>
-<dl><dt>Na demo</dt><dd>No link público, um armazém em memória identificado. Em uma execução local, a visão DuckDB sem dados pessoais com dados sintéticos.</dd><dt>Em produção</dt><dd>Gold no Databricks.</dd></dl>
+<dl><dt>Na demo</dt><dd>Um armazenamento em memória rotulado no link público; em uma execução local, a visão DuckDB sem PII dos dados sintéticos.</dd><dt>Em produção</dt><dd>Gold no Databricks.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">docs/architecture/mocks.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/build/decisions/023-pii-gold-handling.md">docs/build/decisions/023-pii-gold-handling.md</a> · <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/app/tools/gold.py">sentinel-ai-core/app/tools/gold.py</a></p>
 </article>
 <article class="detail" id="d-pipeline" data-for="pipeline">
 <h3>Bronze, Silver, Gold</h3>
 <p class="chips"><span class="tag test">Real</span> <span class="tag data">O código decide</span></p>
 <p>Transforma as tabelas brutas na visão Gold sem dados pessoais.</p>
-<dl><dt>Na demo</dt><dd>Código real executado localmente no DuckDB. Os dados são o conjunto sintético.</dd><dt>Em produção</dt><dd>O mesmo pacote no Azure Databricks.</dd></dl>
+<dl><dt>Na demo</dt><dd>Código real, executado localmente no DuckDB sobre o conjunto de dados sintético.</dd><dt>Em produção</dt><dd>O mesmo pacote no Azure Databricks.</dd></dl>
 <p>Evidências: <a href="https://github.com/rdorta27/sentinel-engine/tree/main/sentinel-data-engine">sentinel-data-engine</a></p>
 </article>
     </section>

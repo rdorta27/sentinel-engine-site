@@ -98,7 +98,7 @@ def page() -> str:
   <!--site:header-->
   <main id="main">
     <h1>Evidence explorer</h1>
-    <p class="lead">Each bar shows its denominator, its type and the field of the frozen run that it reads. No number here is a production measurement.</p>
+    <p class="lead">Every bar carries its denominator, its type and the frozen-run field it was read from. None of these numbers come from production.</p>
     <div class="switch" role="tablist" aria-label="Metric">{tabs}</div>
     <div id="detail" aria-live="polite">
 {body}

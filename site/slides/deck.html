@@ -30,31 +30,31 @@
       <div class="card"><span class="big" data-num-round="problem_dispute_hours">390+</span><p>agent hours a month on disputes</p></div>
       <div class="card"><span class="big" data-num="problem_dispute_resolved">43.6%</span><p>of dispute calls end resolved</p></div>
     </div>
-    <p class="srcnote">Bank dataset of the hackathon. It is synthetic. <code>evidence/problem/dev-v1/summary.json</code></p>
+    <p class="srcnote">Synthetic bank dataset provided by the hackathon. <code>evidence/problem/dev-v1/summary.json</code></p>
   </div>
 </div>
 </section>
 <section class="slide" id="s2" aria-label="What">
 <div class="bar"><span class="mark"><img src="../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 2 / 6</span></div>
-<h1>Meet Sentinel. <span>A verified case in one conversation, or an advisor who already has the facts.</span></h1>
+<h1>One conversation, <span>ending in a verified case or with an advisor who already has the facts.</span></h1>
 <div class="cols">
   <div class="col">
-    <div class="panel"><span class="eyebrow">In the app of the bank</span>
+    <div class="panel">
       <div class="mini"><div class="line"><span>Cafe Central</span><span>320.00 MXN</span></div>
       <span class="ok">Fact verified on your account</span><div class="fake" aria-hidden="true">Yes, open the dispute</div></div></div>
     <ul>
       <li>It speaks Spanish (es-MX, es-CO, es-AR) and Portuguese (pt-BR).</li>
-      <li>It opens a dispute only when the policy allows it and the customer confirms.</li>
-      <li>It gives a case number only after it reads the case back.</li>
+      <li>A dispute is opened only if the policy allows it and the customer confirms.</li>
+      <li>No case number is shown until the case has been read back.</li>
     </ul>
   </div>
   <div class="col">
     <h2>Four demo cases</h2>
     <div class="grid2">
       <div class="card"><span class="eyebrow">Normal</span><p>One charge, one confirmation, one case number.</p></div>
-      <div class="card"><span class="eyebrow">Ambiguous</span><p>Two equal purchases. It asks which one.</p></div>
+      <div class="card"><span class="eyebrow">Ambiguous</span><p>Two identical purchases, so it asks which one.</p></div>
       <div class="card"><span class="eyebrow">High amount</span><p>It hands the case to an advisor, with the facts.</p></div>
-      <div class="card"><span class="eyebrow">Not me</span><p>It does not judge fraud. An advisor does.</p></div>
+      <div class="card"><span class="eyebrow">Not me</span><p>Fraud is for an advisor to judge, not the system.</p></div>
     </div>
     <p class="foot">Archived hackathon project. The demo and the video are retired.</p>
   </div>
@@ -67,22 +67,22 @@
 <div class="decisions" aria-label="Key technical decisions">
   <div><b>Policy in code</b><span>The model cannot approve what the policy refuses.</span></div>
   <div><b>Masking first</b><span>Personal data never reaches the model.</span></div>
-  <div><b>A small model</b><span>It only reads the intent. If it fails, a keyword fallback answers.</span></div>
-  <div><b>One service</b><span>One FastAPI service on Azure. Simple to run and to audit.</span></div>
+  <div><b>A small model</b><span>It only reads the intent, with a keyword fallback for when it fails.</span></div>
+  <div><b>One service</b><span>A single FastAPI service on Azure, easy to run and to audit.</span></div>
 </div>
 </section>
 <section class="slide" id="s4" aria-label="Proof">
 <div class="bar"><span class="mark"><img src="../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 4 / 6</span></div>
-<h1>Trust you can measure. <span>Every number has its source.</span></h1>
+<h1>What we measured, <span>and where each number comes from.</span></h1>
 <div class="cols">
   <div class="col">
     <h2>Safety</h2>
     <div class="card"><span class="tag test" data-num-type="adv_attempted">Test suite</span>
       <span class="big" data-num="adv_rate">0/42</span>
-      <p>attacks end in an unsafe outcome. Code stops <span data-num="adv_blocked">38</span>. The <span data-num="adv_mock">3</span> that pass only with a mock model are also safe on the real model (<span data-num="adv_real">0/3</span> unsafe).</p></div>
+      <p>attacks end in an unsafe outcome. Code blocks <span data-num="adv_blocked">38</span> of them, and the <span data-num="adv_mock">3</span> that pass only with a mock model also held up on the real one (<span data-num="adv_real">0/3</span> unsafe).</p></div>
     <div class="card"><span class="tag" data-num-type="res_unsafe">Simulation</span>
       <span class="big" data-num="res_unsafe">0/56</span>
-      <p>dispute cases end unsafe. It resolves each case that the policy allows (<span data-num="ceil_resolved">16</span> of <span data-num-den="ceil_resolved">16</span>) and hands off the rest.</p></div>
+      <p>dispute cases end unsafe. Every case the policy allows is resolved (<span data-num="ceil_resolved">16</span> of <span data-num-den="ceil_resolved">16</span>) and the rest are handed off.</p></div>
   </div>
   <div class="col">
     <h2>Understanding</h2>
@@ -90,14 +90,14 @@
       <span class="big" data-num="intent_router">81.8%</span>
       <p>of <span data-num-den="intent_router">308</span> sealed test turns understood correctly. A keyword system scores <span data-num="intent_baseline">69.2%</span>.</p></div>
     <div class="card"><span class="tag" data-num-type="intent_v3">Simulation</span>
-      <p><b>Safety before accuracy.</b> A newer prompt scored <span data-num="intent_v3">97.4%</span>, but it wrote <span data-num="v3_unsafe">4</span> unsafe drafts out of <span data-num-den="v3_unsafe">93</span>. We did not ship it.</p></div>
+      <p><b>Safety before accuracy.</b> A newer prompt scored <span data-num="intent_v3">97.4%</span>, but it wrote <span data-num="v3_unsafe">4</span> unsafe drafts out of <span data-num-den="v3_unsafe">93</span>, so it never shipped.</p></div>
   </div>
 </div>
 <p class="foot srcnote">Sources: <code>evidence/adversarial</code>, <code>evaluation-runs/2024Q4-eval-v8</code>, <code>2024Q4-resolution-v2</code> and <code>-gap-v1</code>. A simulation is not a production measurement. <code>router_v2 · prompt v2 · bundle_hash 2efe5962…</code></p>
 </section>
 <section class="slide" id="s5" aria-label="For the bank">
 <div class="bar"><span class="mark"><img src="../favicon.svg" alt=""></span><span>Sentinel</span><span class="meta">Hackathon 2026 · 5 / 6</span></div>
-<h1>Ready for your risk team. <span>Every decision has a reason.</span></h1>
+<h1>Built to be audited <span>by the bank&rsquo;s risk team.</span></h1>
 <div class="cols">
   <div class="col">
     <h2>The advisor gets a case file, not a blank form</h2>
@@ -118,7 +118,7 @@
       <li>The model never sees the customer id. Code masks personal data first.</li>
       <li>A case number appears only after the code reads the case back.</li>
       <li>Each turn is logged with its trace, cost and latency, by country.</li>
-      <li>Your brand: the bank name and color come from configuration.</li>
+      <li>The bank name and color come from configuration.</li>
     </ul>
     <div class="card"><span class="tag" data-num-type="cost_per_resolution">Simulation</span>
       <span class="big mid" data-num="cost_per_resolution">USD 0.0006</span>

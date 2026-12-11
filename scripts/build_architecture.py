@@ -231,12 +231,12 @@ def build_page(data) -> str:
   <!--site:header-->
   <main id="main">
     <h1>How the parts fit</h1>
-    <p class="lead">The model labels the intent. The code decides, acts and verifies. Select a part. Switch to the production view to see what replaces each mock.</p>
+    <p class="lead">The model labels the intent, and code does the deciding, acting and checking. Click any part for details, or switch to the production view to see what replaces each mock.</p>
 
     <div class="switch" role="group" aria-label="View">
       <button type="button" class="seg on" data-view="demo" aria-pressed="true">Demo</button>
       <button type="button" class="seg" data-view="prod" aria-pressed="false">Production</button>
-      <span class="note" id="view-note" data-note-demo="The demo view shows what runs on the public link." data-note-prod="The production view shows what replaces each part. A thick border marks a part that changes.">The demo view shows what runs on the public link.</span>
+      <span class="note" id="view-note" data-note-demo="The demo view shows what runs on the public link." data-note-prod="The production view shows what replaces each part; a thick border marks the ones that change.">The demo view shows what runs on the public link.</span>
     </div>
 
     <div class="scroller" tabindex="0" aria-label="Architecture drawing, scrolls sideways on a narrow screen">

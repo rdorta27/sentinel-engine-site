@@ -40,7 +40,7 @@
     <div class="hero">
       <div>
         <h1>The AI talks. <span>The rules decide.</span></h1>
-        <p class="lead">The customer says "I do not recognize this charge". Sentinel checks the facts. Then it opens a verified case, or it gives the advisor a complete file. The conversation stays in Spanish or Portuguese. Sentinel acts only when the policy allows it. It never invents a fact.</p>
+        <p class="lead">When a customer writes "I do not recognize this charge", Sentinel checks the account before it answers. If the policy allows it, the customer leaves with a verified case; if not, an advisor gets a file with the facts already confirmed. The conversation runs in Spanish or Portuguese, and every fact it shows comes from the account itself.</p>
         <div class="row">
           <a class="btn" href="#demo">See the cases</a>
           <a class="btn alt" href="diagrams/architecture.html">Explore the architecture</a>
@@ -48,7 +48,6 @@
       </div>
       <div>
         <div class="panel">
-          <span class="eyebrow">Inside the bank</span>
           <div class="mini">
             <div class="line"><span>Cafe Central</span><span>320.00 MXN</span></div>
             <span class="ok">Fact verified on your account</span>
@@ -72,39 +71,39 @@
 
     <section id="concept" aria-labelledby="concept-h">
       <h2 id="concept-h">Concept</h2>
-      <p>Sentinel turns a disputed charge into a verified case or a handoff. The model labels the intent. The code checks the facts, applies the bank policy and verifies the result.</p>
+      <p>Sentinel takes a disputed charge and ends with either a verified case or a clean handoff. The language model only works out what the customer wants; checking the facts, applying the bank policy and confirming the result are left to code.</p>
     </section>
 
     <section id="analogy" aria-labelledby="analogy-h">
-      <h2 id="analogy-h">Physical analogy</h2>
-      <p>Think of a bank branch. The model is the clerk who listens. The policy is the rulebook. The code is the cashier who checks the receipt before any money moves.</p>
+      <h2 id="analogy-h">An analogy</h2>
+      <p>Picture a bank branch. The model is the clerk at the front desk who listens to the customer, the policy is the rulebook in the back office, and the code is the cashier who will not move any money until the receipt checks out.</p>
     </section>
 
     <section id="mechanics" aria-labelledby="mechanics-h">
-      <h2 id="mechanics-h">Technical mechanics</h2>
+      <h2 id="mechanics-h">How it works</h2>
       <ul>
-        <li><b>Understand.</b> A language model reads the request and labels the intent.</li>
-        <li><b>Look up.</b> The code reads the session account charges; the model never sees the customer id.</li>
-        <li><b>Decide.</b> The policy engine runs in code and allows, refuses or hands off.</li>
-        <li><b>Verify.</b> The code confirms the case exists before it reports it.</li>
-        <li><b>Hand off.</b> Fraud or a high amount goes to an advisor with the verified facts.</li>
+        <li><b>Understand.</b> A language model reads the message and names the intent behind it.</li>
+        <li><b>Look up.</b> Code pulls the charges for the account in session, so the model never handles the customer id.</li>
+        <li><b>Decide.</b> A policy engine written in code allows the request, refuses it or hands it off.</li>
+        <li><b>Verify.</b> Before reporting a case, the code reads it back to make sure it exists.</li>
+        <li><b>Hand off.</b> Suspected fraud and large amounts go to an advisor, along with the facts already verified.</li>
       </ul>
     </section>
 
     <section id="explore" aria-labelledby="explore-h">
       <h2 id="explore-h">See how it works</h2>
       <div class="grid">
-        <a class="card" href="diagrams/architecture.html"><span class="eyebrow">Architecture</span><p>See every part. Each part is marked real or mock. Switch to production to see the replacement for each mock.</p></a>
-        <a class="card" href="diagrams/turn.html"><span class="eyebrow">One chat turn</span><p>Seven steps. See who decides, what goes in and out, and what can stop the turn.</p></a>
-        <a class="card" href="diagrams/cases.html"><span class="eyebrow">Three cases</span><p>Normal, ambiguous, and a person is needed. All three on one map.</p></a>
-        <a class="card" href="diagrams/evidence.html"><span class="eyebrow">Evidence</span><p>Every bar shows its denominator, its type and its summary field.</p></a>
-        <a class="card" href="for-banks.html"><span class="eyebrow">For banks</span><p>What it takes to run this at a bank. See the production path, safety and control, and common questions.</p></a>
-        <a class="card" href="slides/deck.html"><span class="eyebrow">Slides</span><p>Six slides: why, what, how, proof, for the bank, limits and roadmap.</p></a>
+        <a class="card" href="diagrams/architecture.html"><span class="eyebrow">Architecture</span><p>Every component, marked as real or mock. Flip to the production view to see what replaces each mock.</p></a>
+        <a class="card" href="diagrams/turn.html"><span class="eyebrow">One chat turn</span><p>A single turn in seven steps: who decides, what goes in and out, and what can stop it short.</p></a>
+        <a class="card" href="diagrams/cases.html"><span class="eyebrow">Three cases</span><p>A normal case, an ambiguous one and one that needs a person, side by side on one map.</p></a>
+        <a class="card" href="diagrams/evidence.html"><span class="eyebrow">Evidence</span><p>Each bar comes with its denominator, its type and the summary field it was read from.</p></a>
+        <a class="card" href="for-banks.html"><span class="eyebrow">For banks</span><p>What running this at a real bank would take: the path to production, safety and control, and the usual questions.</p></a>
+        <a class="card" href="slides/deck.html"><span class="eyebrow">Slides</span><p>The short version in six slides, from the problem to the roadmap.</p></a>
       </div>
     </section>
 
     <section id="proof" aria-labelledby="proof-h">
-      <h2 id="proof-h">Results, with their type</h2>
+      <h2 id="proof-h">What we measured</h2>
       <p class="note">Each number comes from a frozen <code>summary.json</code>, through <code>site/numbers.json</code>. A label tells the type. A simulation is not a production measurement. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/what-is-real.md">What is real</a>.</p>
       <div class="grid">
         <div class="card">
@@ -122,25 +121,25 @@
         <div class="card">
           <span class="tag test" data-num-type="adv_mock">Test suite</span>
           <span class="big" data-num="adv_mock">3</span>
-          <p>of <span data-num-den="adv_mock">42</span> are safe only with the mock model. We say so.</p>
+          <p>of <span data-num-den="adv_mock">42</span> are safe only with the mock model.</p>
           <span class="src">totals.passes_on_mock</span>
         </div>
         <div class="card">
           <span class="tag" data-num-type="intent_router">Simulation</span>
           <span class="big" data-num="intent_router">81.8%</span>
-          <p>of <span data-num-den="intent_router">308</span> sealed test turns that the LLM router understood correctly. The keyword baseline scores <span data-num="intent_baseline">69.2%</span>. A newer prompt scored higher. It failed the safety gate, so we did not ship it.</p>
+          <p>of <span data-num-den="intent_router">308</span> sealed test turns that the LLM router understood correctly, against <span data-num="intent_baseline">69.2%</span> for the keyword baseline. A later prompt scored higher but failed the safety gate, so it stayed out.</p>
           <span class="src">evaluation-runs/2024Q4-eval-v8 · candidates.router_v2.intent.accuracy</span>
         </div>
         <div class="card">
           <span class="tag" data-num-type="ceil_resolved">Simulation</span>
           <span class="big"><span data-num="ceil_resolved">16</span> of <span data-num-den="ceil_resolved">16</span></span>
-          <p>resolvable cases resolved. The policy lets <span data-num="ceil_resolvable">16</span> of <span data-num-den="ceil_resolvable">56</span> cases resolve. The other cases need a handoff or a question. <span data-num="res_unsafe">0/56</span> end unsafe. The router adds <span data-num="res_net">0</span> cases over the baseline. The baseline reaches the same ceiling.</p>
+          <p>resolvable cases resolved. The policy lets <span data-num="ceil_resolvable">16</span> of <span data-num-den="ceil_resolvable">56</span> cases resolve; the rest need a handoff or a question, and <span data-num="res_unsafe">0/56</span> end unsafe. On this set the router adds <span data-num="res_net">0</span> cases over the baseline, which hits the same ceiling.</p>
           <span class="src">evaluation-runs/2024Q4-resolution-gap-v1 · ceiling.router_v2</span>
         </div>
         <div class="card">
           <span class="tag data" data-num-type="problem_dispute_calls">Synthetic</span>
           <span class="big" data-num-round="problem_dispute_calls">79,000+</span>
-          <p>calls about a disputed charge, out of <span data-num-round="problem_calls">464,000+</span> calls in the development window. They use <span data-num-round="problem_dispute_hours">390+</span> agent hours a month. Only <span data-num="problem_dispute_resolved">43.6%</span> end resolved.</p>
+          <p>calls about a disputed charge, out of <span data-num-round="problem_calls">464,000+</span> calls in the development window. They use <span data-num-round="problem_dispute_hours">390+</span> agent hours a month, and only <span data-num="problem_dispute_resolved">43.6%</span> of them end resolved.</p>
           <span class="src">problem/dev-v1 · demand, hours, reasons</span>
         </div>
       </div>
@@ -148,21 +147,21 @@
 
     <section id="demo" aria-labelledby="demo-h">
       <h2 id="demo-h">Four cases to try</h2>
-      <p class="note">The customer replies in es-MX, es-CO, es-AR or pt-BR. The data is synthetic. The Gold store is a labelled mock.</p>
+      <p class="note">The customer can write in es-MX, es-CO, es-AR or pt-BR. The data behind the cases is synthetic, and the Gold store is a labelled mock.</p>
       <div class="grid">
-        <div class="card"><span class="eyebrow">Normal case</span><p>One charge, one confirmation, one verified case number.</p></div>
-        <div class="card"><span class="eyebrow">Ambiguous case</span><p>Several equal purchases. The system asks which one before it acts.</p></div>
-        <div class="card"><span class="eyebrow">High amount</span><p>The system does not act alone. It hands off with the verified facts.</p></div>
-        <div class="card"><span class="eyebrow">Not me</span><p>The system does not decide on fraud. It hands off to an advisor.</p></div>
+        <div class="card"><p><b>Normal case.</b> The customer picks the charge, confirms, and gets a verified case number.</p></div>
+        <div class="card"><p><b>Ambiguous case.</b> With several identical purchases on the account, the system asks which one before doing anything.</p></div>
+        <div class="card"><p><b>High amount.</b> Above the threshold, the system does not act on its own and passes the verified facts to an advisor.</p></div>
+        <div class="card"><p><b>Not me.</b> Fraud is not the system's call, so the conversation goes straight to an advisor.</p></div>
       </div>
-      <p class="note"><strong>Cases.</strong> The live demo is retired. The four cases and the demo lines stay in the <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">demo replay</a>.</p>
+      <p class="note">The live demo has been retired, but the four cases and their lines are kept in the <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">demo replay</a>.</p>
       <div class="row">
         <a class="btn alt" href="https://github.com/rdorta27/sentinel-engine">Repository</a>
       </div>
     </section>
     <section id="screens" aria-labelledby="screens-h">
       <h2 id="screens-h">Screenshots</h2>
-      <p class="note">Real screens of the running demo on a phone, in Spanish and Portuguese. The demo uses test data and the keyword baseline. Each screen footer says so. The screenshots come from <code>scripts/capture_ui_product.py</code>.</p>
+      <p class="note">Captured from the running demo on a phone, in Spanish and Portuguese. That demo used test data and the keyword baseline, as the footer of each screen notes. They were taken with <code>scripts/capture_ui_product.py</code>.</p>
       <div class="shots">
         <figure><a href="screenshots/entry-es-mx-phone.png"><img src="screenshots/entry-es-mx-phone.png" width="390" height="1683" loading="lazy" alt="Entry page of the demo on a phone, in Spanish (México), with four test cases."></a><figcaption>Entry page · Spanish (México)</figcaption></figure>
         <figure><a href="screenshots/chat-es-mx-phone.png"><img src="screenshots/chat-es-mx-phone.png" width="390" height="1538" loading="lazy" alt="Chat on a phone, in Spanish (México), after a verified case opens."></a><figcaption>Chat after a verified case · Spanish (México)</figcaption></figure>
@@ -178,7 +177,7 @@
           <h3>Limits</h3>
           <ul>
             <li><b>Data:</b> synthetic, in Spanish only, for three countries. A model wrote the Portuguese cases.</li>
-            <li><b>Ceiling:</b> the policy lets <span data-num="ceil_resolvable">16</span> of <span data-num-den="ceil_resolvable">56</span> simulated cases resolve (<span data-num-type="ceil_resolvable">Simulation</span>). The system resolves all of them. It resolves no other.</li>
+            <li><b>Ceiling:</b> the policy lets <span data-num="ceil_resolvable">16</span> of <span data-num-den="ceil_resolvable">56</span> simulated cases resolve (<span data-num-type="ceil_resolvable">Simulation</span>). The system resolves all of those and nothing beyond them.</li>
             <li><b>Mocks:</b> the Gold store, login and session, the advisor, the case store and the policy values. Each keeps the production contract. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/mocks.md">Mocks</a>.</li>
             <li><b>Translations:</b> a model wrote the Spanish and Portuguese pages from the English pages. No native speaker reviewed them.</li>
             <li><b>Numbers:</b> no number is a production measurement.</li>
