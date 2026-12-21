@@ -70,8 +70,13 @@ main { display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; }
     </section>
 
     <section id="reproduce" aria-labelledby="reproduce-h">
-      <h3 id="reproduce-h">Verify it yourself</h3>
-      <p>Anyone can check the evidence and replay a frozen run offline, without a model key, bank data or cloud credentials. Full setup instructions are in <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Run it locally</a>.</p>
+      <h3 id="reproduce-h">Run locally and verify</h3>
+      <p>Start the local demo with Docker or Podman using synthetic data, no model key required. Full setup options (including <code>mise</code> and <code>uv</code> with Python 3.13) are in <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Run it locally</a>.</p>
+<pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
+cd sentinel-engine
+cp .env.example .env
+docker compose up --build</code></pre>
+      <p class="note">Open <code>http://localhost:7860/ui</code> and sign in with test user <code>CUST-0001</code> and password <code>Testpass-001</code>. To replay a frozen evaluation run offline instead:</p>
 <pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
 cd sentinel-engine/sentinel-ai-core
 uv sync --frozen --extra dev --extra eval

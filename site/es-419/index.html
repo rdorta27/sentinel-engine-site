@@ -103,7 +103,7 @@
 
     <section id="proof" aria-labelledby="proof-h">
       <h2 id="proof-h">Lo que medimos</h2>
-      <p class="note">Cada número viene de un <code>summary.json</code> congelado, a través de <code>site/numbers.json</code>. Una etiqueta indica el tipo. Una simulación no es una medición de producción. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/what-is-real.md">Qué es real</a>.</p>
+      <p class="note">Cada número proviene de una prueba o simulación guardada. Cada etiqueta indica si es un resultado de prueba, una simulación o datos sintéticos; ninguno es una métrica de producción real. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/docs/architecture/what-is-real.md">Qué es real</a>.</p>
       <div class="grid">
         <div class="card">
           <span class="tag test" data-num-type="adv_attempted">Suite de pruebas</span>
@@ -145,15 +145,20 @@
     </section>
 
     <section id="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h">Cuatro casos para probar</h2>
-      <p class="note">El cliente puede escribir en es-MX, es-CO, es-AR o pt-BR. Los datos detrás de los casos son sintéticos, y el almacén Gold es un mock etiquetado.</p>
+      <h2 id="demo-h">Cuatro casos de ejemplo</h2>
+      <p class="note">El cliente puede escribir en español (México, Colombia o Argentina) o portugués (Brasil). La demo usa datos sintéticos de prueba y un almacén simulado etiquetado.</p>
       <div class="grid">
         <div class="card"><p><b>Caso normal.</b> El cliente elige el cargo, confirma y recibe un número de caso verificado.</p></div>
         <div class="card"><p><b>Caso ambiguo.</b> Si hay varias compras idénticas en la cuenta, el sistema pregunta cuál es antes de hacer nada.</p></div>
         <div class="card"><p><b>Monto alto.</b> Por encima del umbral, el sistema no actúa por su cuenta y le pasa los datos verificados a un asesor.</p></div>
         <div class="card"><p><b>No fui yo.</b> El fraude no lo decide el sistema, así que la conversación pasa directo a un asesor.</p></div>
       </div>
-      <p class="note">La demo en vivo ya no está disponible, pero los cuatro casos y sus líneas se conservan en la <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">repetición de la demo</a>.</p>
+      <p class="note">La demo pública fue retirada, pero puedes ejecutarla localmente con Docker o Podman en un solo comando, o leer el <a href="https://github.com/rdorta27/sentinel-engine/blob/main/sentinel-ai-core/eval/demo/replay.md">replay de la demo</a>.</p>
+<pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
+cd sentinel-engine
+cp .env.example .env
+docker compose up --build</code></pre>
+      <p class="note">Abre <code>http://localhost:7860/ui</code> e inicia sesión con el usuario de prueba <code>CUST-0001</code> y la contraseña <code>Testpass-001</code>. ¿Prefieres Python sin Docker? Mira <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Ejecutarlo localmente</a>.</p>
       <div class="row">
         <a class="btn alt" href="https://github.com/rdorta27/sentinel-engine">Repositorio</a>
       </div>

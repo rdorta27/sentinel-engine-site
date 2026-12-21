@@ -52,7 +52,7 @@ a.card:hover { border-color: var(--brand); }
 .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); }
 .tag.test { background: var(--ok-bg); color: var(--ok); }
 .tag.data { background: var(--tint); color: var(--brand-ink); }
-.src { font: 12px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.src { font: 11px var(--mono); color: var(--muted); opacity: 0.72; overflow-wrap: anywhere; }
 code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
 .panel { padding: 20px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
 .mini { padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
