@@ -74,13 +74,12 @@ main { display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; }
       <p>Cualquiera puede revisar la evidencia y reproducir una corrida congelada sin conexión, sin clave de modelo, datos del banco ni credenciales de nube. Las instrucciones completas están en <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Ejecútalo localmente</a>.</p>
 <pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
 cd sentinel-engine/sentinel-ai-core
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,eval]"
+uv sync --frozen --extra dev --extra eval
 export SENTINEL_LLM_CHEAP_MODEL=accounts/fireworks/models/glm-5p3-flash
 export SENTINEL_LLM_STRONG_MODEL=accounts/fireworks/models/glm-5p3-flash
-python3 -m eval.run verify 2024Q4-train-v1</code></pre>
+uv run python -m eval.run verify 2024Q4-train-v1</code></pre>
       <p class="note">Los dos nombres de modelo son identificadores públicos, no claves. <code>verify</code> no hace llamadas en vivo: recalcula una corrida congelada desde sus grabaciones y compara el resultado con el <code>summary.json</code> de esa corrida. Al momento de escribir esto, <code>2024Q4-train-v1</code>, <code>2024Q4-resolution-v1</code> y <code>2024Q4-resolution-v2</code> coinciden. Las corridas congeladas nunca se editan; una medición nueva es una corrida nueva. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/evidence/README.md#evaluation-runs">Índice de evidencia</a>.</p>
-      <p class="note">La suite de ataques escribe una corrida nueva solo cuando lo pides: <code>SENTINEL_WRITE_EVIDENCE=1 python3 -m pytest tests/adversarial -q</code>.</p>
+      <p class="note">La suite de ataques escribe una corrida nueva solo cuando lo pides: <code>SENTINEL_WRITE_EVIDENCE=1 uv run pytest tests/adversarial -q</code>.</p>
     </section>
 
     <section id="responsible" aria-labelledby="responsible-h">

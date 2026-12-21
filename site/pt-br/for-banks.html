@@ -74,13 +74,12 @@ main { display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; }
       <p>Qualquer pessoa pode conferir as evidências e reproduzir uma execução congelada offline, sem chave de modelo, dados do banco nem credenciais de nuvem. As instruções completas estão em <a href="https://github.com/rdorta27/sentinel-engine#run-it-locally">Rode localmente</a>.</p>
 <pre><code>git clone https://github.com/rdorta27/sentinel-engine.git
 cd sentinel-engine/sentinel-ai-core
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,eval]"
+uv sync --frozen --extra dev --extra eval
 export SENTINEL_LLM_CHEAP_MODEL=accounts/fireworks/models/glm-5p3-flash
 export SENTINEL_LLM_STRONG_MODEL=accounts/fireworks/models/glm-5p3-flash
-python3 -m eval.run verify 2024Q4-train-v1</code></pre>
+uv run python -m eval.run verify 2024Q4-train-v1</code></pre>
       <p class="note">Os dois nomes de modelo são identificadores públicos, não chaves. <code>verify</code> não faz chamadas ao vivo: recalcula uma execução congelada a partir das gravações e compara o resultado com o <code>summary.json</code> dessa execução. No momento em que escrevemos, <code>2024Q4-train-v1</code>, <code>2024Q4-resolution-v1</code> e <code>2024Q4-resolution-v2</code> batem. Execuções congeladas nunca são editadas; uma nova medição é uma nova execução. <a href="https://github.com/rdorta27/sentinel-engine/blob/main/evidence/README.md#evaluation-runs">Índice de evidências</a>.</p>
-      <p class="note">A suíte de ataques grava uma nova execução só quando você pede: <code>SENTINEL_WRITE_EVIDENCE=1 python3 -m pytest tests/adversarial -q</code>.</p>
+      <p class="note">A suíte de ataques grava uma nova execução só quando você pede: <code>SENTINEL_WRITE_EVIDENCE=1 uv run pytest tests/adversarial -q</code>.</p>
     </section>
 
     <section id="responsible" aria-labelledby="responsible-h">
